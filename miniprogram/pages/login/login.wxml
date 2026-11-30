@@ -1,0 +1,35 @@
+<navigation-bar title="登录" back="{{true}}" color="#14161a" background="#e6f2ff"></navigation-bar>
+
+<view class="login-page">
+  <view class="login-box">
+    <text class="login-title">欢迎使用影院购票</text>
+    <text class="login-sub">登录后可收藏影片、发表评论并查看订单</text>
+
+    <!-- 头像 -->
+    <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+    </button>
+    <text class="avatar-hint">点击选择头像</text>
+
+    <!-- 昵称输入 -->
+    <input
+      class="nick-input"
+      type="nickname"
+      placeholder="请输入昵称"
+      placeholder-class="nick-ph"
+      value="{{userInfo.nickName}}"
+      bindinput="onNickInput"
+      bindchange="onNickChange"
+    />
+
+    <!-- 登录按钮 -->
+    <button
+      class="login-btn"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+      bindtap="saveProfile"
+    >{{submitting ? '登录中…' : '确认登录'}}</button>
+
+    <text class="login-tip">演示环境：仅保存昵称头像，不获取手机号等敏感信息</text>
+  </view>
+</view>

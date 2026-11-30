@@ -1,0 +1,53 @@
+<navigation-bar title="电影小程序" back="{{false}}" color="#f5f5f5" background="#14161a"></navigation-bar>
+
+<view class="page-root">
+  <view wx:if="{{movieHint}}" class="movie-hint">
+    <text class="movie-hint-text">正在为《{{movieHint}}》找附近影院</text>
+  </view>
+
+  <view class="map-wrap">
+    <map
+      id="cinemaMap"
+      class="cinema-map"
+      latitude="{{latitude}}"
+      longitude="{{longitude}}"
+      scale="{{scale}}"
+      show-location
+      markers="{{markers}}"
+      bindmarkertap="onMarkerTap"
+    ></map>
+    <view class="relocate-btn" bindtap="onRelocate">
+      <text class="relocate-text">重新定位</text>
+    </view>
+  </view>
+
+  <view class="list-head">
+    <text class="list-title">附近影院</text>
+    <text class="list-sub" wx:if="{{locationOk}}">按距离排序</text>
+    <text class="list-sub warn" wx:else>未获取定位，显示默认列表</text>
+  </view>
+
+  <scroll-view class="cinema-list" scroll-y>
+    <view
+      class="cinema-card {{selectedId === item.id ? 'active' : ''}}"
+      wx:for="{{cinemas}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onCinemaTap"
+    >
+      <view class="cinema-meta">
+        <text class="cinema-name">{{item.name}}</text>
+        <text class="cinema-addr">{{item.address}}</text>
+        <text class="cinema-phone" wx:if="{{item.phone}}">{{item.phone}}</text>
+      </view>
+      <view class="cinema-right">
+        <text class="cinema-dist" wx:if="{{item.distanceLine}}">{{item.distanceLine}}</text>
+        <text class="cinema-schedule" data-id="{{item.id}}" catchtap="goSchedule">查看排片</text>
+        <text class="cinema-nav" data-id="{{item.id}}" catchtap="onNavTap">导航</text>
+      </view>
+    </view>
+    <view wx:if="{{!cinemas.length && !loading}}" class="empty">暂无影院数据</view>
+    <view wx:if="{{loading}}" class="empty">加载中…</view>
+    <view class="list-bottom-space"></view>
+  </scroll-view>
+</view>

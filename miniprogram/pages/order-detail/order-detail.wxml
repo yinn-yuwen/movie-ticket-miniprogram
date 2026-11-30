@@ -1,0 +1,40 @@
+<navigation-bar title="订单详情" back="{{true}}" color="#f5f5f5" background="#14161a"></navigation-bar>
+
+<view class="page-root" wx:if="{{order}}">
+  <view class="status-banner">
+    <text class="status-text">{{order.statusLabel}}</text>
+    <text class="status-time">{{order.createdAt}}</text>
+  </view>
+
+  <view class="card">
+    <text class="card-title">{{order.movieTitle}}</text>
+    <text class="card-line">{{order.cinemaName}}</text>
+    <text class="card-line">{{order.showtimeLine}}</text>
+  </view>
+
+  <view class="card">
+    <text class="label">座位</text>
+    <text class="value">{{order.seatsLine}}</text>
+  </view>
+
+  <view class="card total-card">
+    <text class="label">实付</text>
+    <text class="total">¥{{order.totalPrice}}</text>
+  </view>
+
+  <view class="card">
+    <text class="label">订单号</text>
+    <view class="order-id-row" bindtap="copyOrderId">
+      <text class="value order-id">{{order.id}}</text>
+      <text class="copy-hint">复制</text>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="btn secondary" bindtap="goHome">继续购票</button>
+    <button class="btn primary" bindtap="goMe">查看我的订单</button>
+  </view>
+</view>
+
+<view wx:elif="{{loading}}" class="loading">订单加载中…</view>
+<view wx:else class="loading">未找到该订单</view>

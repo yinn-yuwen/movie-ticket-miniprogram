@@ -1,0 +1,12 @@
+# 复制本文件为 application-local.yml（同目录），填入本机 MySQL 账号密码即可。
+# 项目默认启用 local profile（见 application.yml 的 spring.profiles.active），
+# 因此只要 application-local.yml 存在就会被自动加载；该文件已在 .gitignore 中忽略。
+#
+# 也可以在启动前用环境变量覆盖，不必创建本文件：
+#   $env:DB_USERNAME="root"; $env:DB_PASSWORD="你的密码"; .\run.bat
+spring:
+  datasource:
+    username: root
+    password: ""
+    # 数据库不存在时自动创建（url 里的 createDatabaseIfNotExist=true 已处理）
+    url: jdbc:mysql://localhost:3306/oy_cinema?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false

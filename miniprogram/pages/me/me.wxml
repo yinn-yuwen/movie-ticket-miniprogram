@@ -1,0 +1,82 @@
+<navigation-bar title="我的" back="{{false}}" color="#f5f5f5" background="#14161a"></navigation-bar>
+
+<scroll-view class="page-scroll" scroll-y type="list">
+
+  <!-- 未登录：只显示登录按钮 -->
+  <view wx:if="{{!userInfo.nickName}}" class="unlogin-box">
+    <image class="unlogin-avatar" src="../../images/default-avatar.png" mode="aspectFill"></image>
+    <text class="unlogin-tip">登录后可查看订单、收藏影片与发表评论</text>
+    <button class="login-btn" bindtap="goLogin">点击登录</button>
+  </view>
+
+  <!-- 已登录：显示个人信息、订单、收藏 -->
+  <view wx:else>
+    <view class="section">
+      <view class="user-info-row">
+        <image class="avatar" src="{{userInfo.avatarUrl || '../../images/default-avatar.png'}}" mode="aspectFill"></image>
+        <view class="user-meta">
+          <text class="nickname">{{userInfo.nickName}}</text>
+          <text class="user-sub">欢迎回来，看看有什么新片</text>
+        </view>
+      </view>
+
+      <view class="stats-row">
+        <view class="stat">
+          <text class="stat-num">{{orderCount}}</text>
+          <text class="stat-label">我的订单</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat">
+          <text class="stat-num">{{favCount}}</text>
+          <text class="stat-label">我的收藏</text>
+        </view>
+      </view>
+
+      <button class="ghost-btn" bindtap="logout">退出登录</button>
+    </view>
+
+    <view class="section">
+      <text class="section-title">我的订单</text>
+      <view wx:if="{{!orders.length}}" class="empty">
+        暂无订单，去选一部热映影片吧
+        <button class="empty-btn" size="mini" bindtap="goHome">去购票</button>
+      </view>
+      <view
+        class="order-row"
+        wx:for="{{orders}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goOrder"
+      >
+        <view class="order-main">
+          <text class="order-title">{{item.movieTitle}}</text>
+          <text class="order-sub">{{item.cinemaName}}</text>
+          <text class="order-sub">{{item.showtimeLine}}</text>
+          <text class="order-sub">座位 {{item.seatsLine}}</text>
+          <text class="order-time">{{item.createdAt}}</text>
+        </view>
+        <view class="order-right">
+          <text class="order-price">¥{{item.totalPrice}}</text>
+          <text class="order-status">{{item.statusLabel}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">我的收藏</text>
+      <view wx:if="{{!favorites.length}}" class="empty">暂无收藏，去热映页逛逛吧</view>
+      <view class="fav-row" wx:for="{{favorites}}" wx:key="id">
+        <view class="fav-main" data-id="{{item.id}}" bindtap="goDetail">
+          <image class="fav-cover" src="{{item.cover}}" mode="aspectFill"></image>
+          <view class="fav-meta">
+            <text class="fav-title">{{item.title}}</text>
+            <text class="fav-sub">{{item.typeLine}}</text>
+          </view>
+        </view>
+        <text class="fav-remove" data-id="{{item.id}}" catchtap="removeFav">移除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="page-bottom-space"></view>
+</scroll-view>

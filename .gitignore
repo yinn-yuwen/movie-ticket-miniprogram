@@ -1,0 +1,23 @@
+# ---- 依赖与构建产物 ----
+node_modules/
+server/target/
+server/.tools/
+
+# ---- 小程序编译产物（由开发者工具从 .ts / .scss 生成）----
+miniprogram/pages/**/*.js
+miniprogram/pages/**/*.wxss
+
+# ---- 本地敏感配置（含数据库密码，不应提交）----
+server/src/main/resources/application-local.yml
+
+# ---- IDE ----
+.idea/
+project.private.config.json
+*.iml
+.vscode/
+
+# ---- 系统与日志 ----
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

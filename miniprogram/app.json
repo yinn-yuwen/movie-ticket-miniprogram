@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/cinema/cinema",
+    "pages/category/category",
+    "pages/login/login",
+    "pages/me/me",
+    "pages/detail/detail",
+    "pages/showtime/showtime",
+    "pages/seat/seat",
+    "pages/order-confirm/order-confirm",
+    "pages/order-detail/order-detail"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于展示附近电影院位置与距离"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation"],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "custom"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#ff8c42",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "热映",
+        "iconPath": "images/movie.png",
+        "selectedIconPath": "images/movie-active.png"
+      },
+      {
+        "pagePath": "pages/cinema/cinema",
+        "text": "影院",
+        "iconPath": "images/map.png",
+        "selectedIconPath": "images/map-active.png"
+      },
+      {
+        "pagePath": "pages/category/category",
+        "text": "搜索",
+        "iconPath": "images/search.png",
+        "selectedIconPath": "images/search-active.png"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我的",
+        "iconPath": "images/user.png",
+        "selectedIconPath": "images/user-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

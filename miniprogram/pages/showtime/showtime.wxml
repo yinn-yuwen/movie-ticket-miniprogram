@@ -1,0 +1,58 @@
+<navigation-bar title="选场次" back="{{true}}" color="#f5f5f5" background="#14161a"></navigation-bar>
+<scroll-view class="page-scroll" scroll-y type="list">
+  <view wx:if="{{movie}}" class="movie-head">
+    <image class="movie-cover" src="{{movie.cover}}" mode="aspectFill"></image>
+    <view class="movie-meta">
+      <text class="movie-title">{{movie.title}}</text>
+      <picker
+        wx:if="{{cinemaOptions.length}}"
+        mode="selector"
+        range="{{cinemaOptions}}"
+        range-key="name"
+        value="{{cinemaIndex}}"
+        bindchange="onCinemaChange"
+      >
+        <view class="cinema-picker">
+          <text class="movie-sub">{{cinemaName}}</text>
+          <text class="picker-arrow">切换 ▾</text>
+        </view>
+      </picker>
+      <text wx:else class="movie-sub">{{cinemaName}}</text>
+    </view>
+  </view>
+  <view wx:else class="cinema-head">
+    <text class="cinema-head-title">{{cinemaName}}</text>
+    <text class="cinema-head-sub">今日排片</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+  <view wx:elif="{{!groups.length}}" class="empty">暂无场次</view>
+
+  <block wx:for="{{groups}}" wx:key="date">
+    <view class="date-head">
+      <text class="date-label">{{item.label}}</text>
+      <text class="date-value">{{item.date}}</text>
+    </view>
+    <view
+      class="slot-card"
+      wx:for="{{item.items}}"
+      wx:for-item="slot"
+      wx:key="id"
+      data-id="{{slot.id}}"
+      bindtap="goSeat"
+    >
+      <view class="slot-left">
+        <text class="slot-time">{{slot.startTime}}</text>
+        <text class="slot-hall">{{slot.hall}}</text>
+        <text class="slot-lang">{{slot.language}}</text>
+        <text wx:if="{{cinemaOnly}}" class="slot-movie">{{slot.movieTitle}}</text>
+      </view>
+      <view class="slot-right">
+        <text class="slot-price">¥{{slot.price}}起</text>
+        <text class="slot-remain">{{slot.remainLine}}</text>
+        <text class="slot-go">选座</text>
+      </view>
+    </view>
+  </block>
+  <view class="page-bottom-space"></view>
+</scroll-view>

@@ -1,0 +1,101 @@
+<view wx:if="{{movie}}" class="page-root">
+  <navigation-bar title="影片详情" back="{{true}}" color="#f5f5f5" background="#14161a">
+    <view slot="right" class="nav-fav" bindtap="onToggleFavorite">
+      <text class="nav-fav-text">{{isFav ? '已藏' : '收藏'}}</text>
+    </view>
+  </navigation-bar>
+  <scroll-view class="page-scroll has-bar" scroll-y type="list">
+    <view class="hero">
+      <image class="hero-cover" src="{{movie.cover}}" mode="aspectFill"></image>
+      <view class="hero-mask"></view>
+      <view class="hero-text">
+        <text class="hero-title">{{movie.title}}</text>
+        <text class="hero-meta">{{movie.typeLine}} · {{movie.year}} · {{movie.region}}</text>
+        <text class="hero-score">评分 {{movie.rating}}</text>
+      </view>
+    </view>
+
+    <view class="block">
+      <text class="block-title">剧情简介</text>
+      <text class="block-body">{{movie.summary}}</text>
+    </view>
+
+    <view class="block" wx:if="{{canBuy && upcomingSlots.length}}">
+      <view class="block-head-row">
+        <text class="block-title inline">近期场次</text>
+        <text class="block-more" bindtap="goBuy">全部场次</text>
+      </view>
+      <view
+        class="slot-preview"
+        wx:for="{{upcomingSlots}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goSlot"
+      >
+        <text class="slot-preview-time">{{item.date}} {{item.startTime}}</text>
+        <text class="slot-preview-meta">{{item.cinemaName}} · {{item.hall}}</text>
+        <text class="slot-preview-price">¥{{item.price}} · {{item.remainLine}}</text>
+      </view>
+    </view>
+
+    <view class="block">
+      <text class="block-title">播放预告</text>
+      <text class="video-tip">若无法播放，请在微信公众平台为视频域名配置合法域名（downloadFile）。</text>
+      <video
+        class="player"
+        src="{{movie.videoUrl}}"
+        controls
+        show-center-play-btn
+        enable-play-gesture
+        object-fit="contain"
+      ></video>
+    </view>
+
+    <view class="block">
+      <text class="block-title">评论</text>
+      <view class="comment-input-container">
+        <textarea
+          class="comment-input"
+          placeholder="{{isLogged ? '分享你的看法…' : '登录后可评论'}}"
+          placeholder-class="ph"
+          maxlength="300"
+          value="{{commentDraft}}"
+          bindinput="onCommentInput"
+          disabled="{{!isLogged}}"
+        ></textarea>
+        <button
+          class="comment-btn {{isLogged ? 'active' : 'disabled'}}"
+          type="default"
+          bindtap="submitComment"
+          disabled="{{!isLogged || submittingComment}}"
+        >{{submittingComment ? '发布中' : '发布'}}</button>
+      </view>
+      <view class="comment-list">
+        <view class="comment-item" wx:for="{{comments}}" wx:for-index="cidx" wx:key="cidx">
+          <view class="comment-avatar">
+            <image src="../../images/default-avatar.png" mode="aspectFill"></image>
+          </view>
+          <view class="comment-main">
+            <view class="comment-header">
+              <text class="comment-author">{{item.author}}</text>
+              <text class="comment-time">{{item.time}}</text>
+            </view>
+            <text class="comment-content">{{item.content}}</text>
+          </view>
+        </view>
+        <view wx:if="{{!comments.length}}" class="empty">暂无评论，快来抢沙发~</view>
+      </view>
+    </view>
+    <view class="page-bottom-space bar-space"></view>
+  </scroll-view>
+
+  <view class="detail-bar">
+    <block wx:if="{{canBuy}}">
+      <button class="bar-btn secondary" bindtap="goNearbyCinema">附近影院</button>
+      <button class="bar-btn primary" bindtap="goBuy">选场次购票</button>
+    </block>
+    <block wx:else>
+      <button class="bar-btn primary full" bindtap="onRemind">{{isReminded ? '已设提醒' : '开启上映提醒'}}</button>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,60 @@
+<navigation-bar title="电影小程序" back="{{false}}" color="#f5f5f5" background="#14161a"></navigation-bar>
+<scroll-view class="page-scroll" scroll-y type="list">
+  <view class="banner-wrap">
+    <swiper class="banner-swiper" indicator-dots autoplay circular interval="4000" duration="500">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <view class="banner-item" data-id="{{item.id}}" bindtap="goDetail">
+          <image class="banner-img" src="{{item.cover}}" mode="aspectFill"></image>
+          <view class="banner-mask"></view>
+          <text class="banner-title">{{item.title}}</text>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <view class="status-tabs">
+    <view
+      class="status-tab {{tabKey === item.key ? 'active' : ''}}"
+      wx:for="{{tabList}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onTab"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="movie-grid">
+    <view class="movie-card" wx:for="{{movies}}" wx:key="id">
+      <view data-id="{{item.id}}" bindtap="goDetail">
+        <image class="movie-cover" src="{{item.cover}}" mode="aspectFill"></image>
+        <view class="movie-badge">{{item.statusLabel}}</view>
+        <text class="movie-title">{{item.title}}</text>
+        <text class="movie-sub">{{item.typeLine}} · {{item.rating}}</text>
+      </view>
+      <button
+        wx:if="{{item.status === 'now_showing' || item.status === 'presale'}}"
+        class="buy-chip"
+        size="mini"
+        data-id="{{item.id}}"
+        catchtap="quickBuy"
+      >购票</button>
+    </view>
+    <view wx:if="{{!movies.length}}" class="empty-grid">暂无影片</view>
+  </view>
+
+  <view class="section-head">
+    <text class="section-title">口碑榜单</text>
+    <text class="section-hint">辅助发现</text>
+  </view>
+  <view class="rank-list">
+    <view class="rank-row" wx:for="{{ranking}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <text class="rank-num">{{index + 1}}</text>
+      <image class="rank-cover" src="{{item.cover}}" mode="aspectFill"></image>
+      <view class="rank-meta">
+        <text class="rank-title">{{item.title}}</text>
+        <text class="rank-sub">{{item.statusLabel}} · {{item.typeLine}} · {{item.year}}</text>
+      </view>
+      <text class="rank-score">{{item.rating}}</text>
+    </view>
+  </view>
+  <view class="page-bottom-space"></view>
+</scroll-view>

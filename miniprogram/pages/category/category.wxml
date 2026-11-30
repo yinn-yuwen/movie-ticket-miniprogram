@@ -1,0 +1,56 @@
+<navigation-bar title="电影小程序" back="{{false}}" color="#f5f5f5" background="#14161a"></navigation-bar>
+<view class="page-root">
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input
+      class="search-input"
+      type="text"
+      confirm-type="search"
+      placeholder="输入片名"
+      placeholder-class="ph"
+      value="{{keyword}}"
+      bindinput="onInput"
+      bindconfirm="onConfirm"
+    />
+    <text wx:if="{{keyword}}" class="search-clear" bindtap="clear">清空</text>
+  </view>
+
+  <!-- 分类标签栏 -->
+  <scroll-view class="tabs-scroll" scroll-x enable-flex type="list" show-scrollbar="{{false}}">
+    <view class="tabs-inner">
+      <view
+        class="tab-item {{activeKey === item.key ? 'tab-item--on' : ''}}"
+        wx:for="{{tabs}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="onTab"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 影片列表 -->
+  <scroll-view class="list-scroll" scroll-y type="list">
+    <view wx:if="{{searched && !list.length}}" class="empty">未找到相关影片</view>
+    <view class="grid">
+      <view class="grid-card" wx:for="{{list}}" wx:key="id">
+        <view data-id="{{item.id}}" bindtap="goDetail">
+          <image class="grid-cover" src="{{item.cover}}" mode="aspectFill"></image>
+          <view class="grid-badge">{{item.statusLabel}}</view>
+          <text class="grid-title">{{item.title}}</text>
+          <text class="grid-sub">{{item.typeLine}} · {{item.rating}}</text>
+        </view>
+        <button
+          wx:if="{{item.canBuy}}"
+          class="grid-buy"
+          size="mini"
+          data-id="{{item.id}}"
+          catchtap="quickBuy"
+        >购票</button>
+      </view>
+    </view>
+    <view class="page-bottom-space"></view>
+  </scroll-view>
+</view>
